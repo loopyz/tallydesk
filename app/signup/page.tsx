@@ -1,5 +1,5 @@
 import PageView from "@/components/page-view";
-import SignupForm from "@/components/signup-form";
+import { SignupExperiment } from "@/components/signup-form-progressive";
 
 export const metadata = { title: "Start your trial — TallyDesk" };
 
@@ -8,10 +8,7 @@ export default function Signup() {
     <div className="mx-auto max-w-md">
       <PageView event="signup_view" />
       <h1 className="text-3xl font-bold tracking-tight">Start your trial</h1>
-      <p className="mt-2 text-slate-600">
-        Two fields, no card. Your workspace is ready in seconds.
-      </p>
-      <SignupForm />
+      <SignupExperiment />
     </div>
   );
 }

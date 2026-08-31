@@ -12,6 +12,7 @@ export default function SignupForm() {
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
+    trevo?.track("signup_started", { placement: "signup-form" });
     setState("saving");
     setError(null);
     const res = await fetch("/api/signup", {
@@ -38,7 +39,15 @@ export default function SignupForm() {
           Your Pro trial runs until {trialEndsAt ? new Date(trialEndsAt).toLocaleDateString() : "—"}.
           Head to the demo dashboard and send your first invoice.
         </p>
-        <a href="/app" className="mt-4 inline-block rounded-full bg-emerald-700 px-5 py-2 text-sm font-medium text-white">
+        <a
+          href="/app"
+          onClick={() =>
+            trevo?.track("dashboard_opened", {
+              experiment: "ask-for-work-email-first-and-reveal-the-company-field-before-submit",
+            })
+          }
+          className="mt-4 inline-block rounded-full bg-emerald-700 px-5 py-2 text-sm font-medium text-white"
+        >
           Open the dashboard
         </a>
       </div>
