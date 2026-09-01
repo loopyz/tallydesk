@@ -25,6 +25,10 @@ export default function SignupForm() {
       setState("idle");
       return;
     }
+    // The trial workspace is the demo's "account": identify ties every later
+    // event to it, and lets Trevo stitch this signup's anonymous browsing
+    // (landing, pricing, this form) onto the same user via the alias table.
+    trevo?.identify(body.workspaceId);
     trevo?.track("signup_completed", { workspaceId: body.workspaceId });
     setTrialEndsAt(body.trialEndsAt);
     setState("done");
