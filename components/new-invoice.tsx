@@ -30,6 +30,7 @@ export default function NewInvoice() {
       setGated(true);
       setNotice(body.error);
       trevo?.track("invoice_limit_hit");
+      trevo?.track("upgrade_gate_viewed");
       return;
     }
     if (!res.ok) {
