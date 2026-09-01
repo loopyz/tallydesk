@@ -40,6 +40,15 @@ export async function POST(req: NextRequest) {
       { invoiceId, value: amountCents / 100, nthThisMonth: createdThisMonth + 1 },
       { insertId: invoiceId },
     );
+    // Activation: the workspace's first invoice, not just another one.
+    if (createdThisMonth === 0) {
+      trevo.track(
+        "first_invoice_created",
+        { anonymousId },
+        { invoiceId, value: amountCents / 100 },
+        { insertId: `${invoiceId}-first` },
+      );
+    }
     await trevo.flush().catch(() => {});
   }
 
